@@ -1,0 +1,112 @@
+/* ========== RESET STYLES ========== */
+* {
+  margin: 0;                 /* Remove default margin from all elements */
+  padding: 0;                /* Remove default padding from all elements */
+  box-sizing: border-box;    /* Make width/height include padding + border */
+}
+
+body {
+  font-family: Arial, sans-serif; /* Set a clean font */
+  line-height: 1.6;               /* Improve text readability */
+}
+
+/* ========== HEADER (Flexbox) ========== */
+header {
+  display: flex;                      /* Use flexbox for layout */
+  justify-content: space-between;     /* Push logo left, nav right */
+  align-items: center;                /* Vertically center logo + nav */
+  padding: 1rem 2rem;                 /* Add space around header */
+  background: #333;                   /* Dark background */
+  color: #fff;                        /* White text */
+}
+
+nav ul {
+  display: flex;       /* Arrange list items horizontally */
+  list-style: none;    /* Remove bullet points */
+  gap: 1.5rem;         /* Space between nav items */
+}
+
+nav a {
+  text-decoration: none; /* Remove underline from links */
+  color: #fff;           /* White text */
+  font-weight: bold;     /* Make links bold */
+}
+
+/* ========== HERO SECTION (Flexbox) ========== */
+.hero {
+  display: flex;                        /* Side-by-side layout for text + image */
+  justify-content: space-between;       /* Put text left, image right */
+  align-items: center;                  /* Vertically align both */
+  padding: 3rem 2rem;                   /* Add big padding */
+  background: #f4f4f4;                  /* Light grey background */
+}
+
+.hero-text {
+  max-width: 50%;   /* Limit text to half screen width */
+}
+
+.hero-text h1 {
+  font-size: 2.5rem; /* Large heading for attention */
+}
+
+.hero-text button {
+  margin-top: 1rem;              /* Space above button */
+  padding: 0.5rem 1rem;          /* Inside spacing */
+  background: #333;              /* Dark background */
+  color: #fff;                   /* White text */
+  border: none;                  /* Remove border */
+  cursor: pointer;               /* Change cursor to pointer */
+}
+
+.hero-image img {
+  width: 300px;                  /* Fixed image width */
+  border-radius: 10px;           /* Rounded corners */
+}
+
+/* ========== PORTFOLIO SECTION (CSS GRID) ========== */
+.portfolio {
+  padding: 2rem;                  /* Space around section */
+}
+
+.grid-container {
+  display: grid;                  /* Enable CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  /* Auto-fit = fill row with as many columns as possible 
+     minmax(200px, 1fr) = each grid item must be at least 200px wide, but can grow equally to fill space */
+  gap: 1rem;                      /* Space between items */
+}
+
+.grid-item {
+  background: #333;               /* Dark background */
+  color: #fff;                    /* White text */
+  padding: 2rem;                  /* Inside spacing */
+  text-align: center;             /* Center text inside box */
+  border-radius: 5px;             /* Rounded edges */
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;     /* Center footer text */
+  padding: 1rem;          /* Space inside footer */
+  background: #222;       /* Dark background */
+  color: #fff;            /* White text */
+}
+
+/* ========== RESPONSIVE DESIGN (Media Queries) ========== */
+@media (max-width: 768px) {
+  /* When screen size is 768px or smaller (tablet/phone) */
+
+  .hero {
+    flex-direction: column; /* Stack text and image vertically */
+    text-align: center;     /* Center text */
+  }
+
+  .hero-text {
+    max-width: 100%;        /* Use full width for text */
+  }
+
+  nav ul {
+    flex-direction: column; /* Stack nav items vertically */
+    gap: 0.5rem;            /* Smaller gap */
+  }
+}
